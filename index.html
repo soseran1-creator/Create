@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>컨셉보드 자동 생성기</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1080px;
+      width: 100%;
+      padding: 24px 16px 40px;
+    }
+    .card {
+      background: rgba(15,23,42,0.9);
+      border-radius: 16px;
+      padding: 24px 20px 28px;
+      border: 1px solid rgba(148,163,184,0.35);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+      backdrop-filter: blur(10px);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: #9ca3af;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 20px 0 8px;
+      color: #e5e7eb;
+    }
+    label {
+      font-size: 13px;
+      color: #9ca3af;
+      display: block;
+      margin-bottom: 4px;
+    }
+    textarea,
+    input,
+    select {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #374151;
+      background: #020617;
+      color: #e5e7eb;
+      padding: 9px 11px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+    textarea::placeholder,
+    input::placeholder {
+      color: #6b7280;
+    }
+    select {
+      cursor: pointer;
+    }
+    .checkbox-group {
+      margin: 6px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+    }
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+    .checkbox-group input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #22c55e, #22d3ee);
+      color: #020617;
+      font-weight: 600;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      margin-top: 18px;
+    }
+    .panel {
+      border-radius: 12px;
+      border: 1px solid #111827;
+      background: #020617;
+      padding: 14px 14px 16px;
+    }
+    .panel-title {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th,
+    td {
+      border: 1px solid #1f2933;
+      padding: 8px 10px;
+      vertical-align: top;
+    }
+    th {
+      width: 28%;
+      background: #020617;
+      color: #cbd5f5;
+      font-weight: 600;
+      text-align: left;
+    }
+    td {
+      color: #e5e7eb;
+      background: #020617;
+    }
+    .placeholder {
+      color: #6b7280;
+    }
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>컨셉보드 자동 생성기</h1>
+      <p class="subtitle">
+        아래 브리프 항목을 채우면, 한눈에 보는 6칸짜리 컨셉보드(표)가 자동으로 생성됩니다.
+        빈칸이어도 기본값으로 결과가 채워집니다.
+      </p>
+
+      <div class="layout">
+        <!-- 입력 영역 -->
+        <div class="panel">
+          <div class="panel-title">1. 브리프 입력</div>
+
+          <div>
+            <div class="section-title">① 콘텐츠 개요</div>
+            <label for="overview">콘텐츠명, 제작 목적, 콘텐츠 활용처 등</label>
+            <textarea
+              id="overview"
+              placeholder="예) 초등 사회 AI 디지털 교과서 홍보 영상 / 선생님 채택 유도 / 수업 시간 도입 영상으로 활용"
+            ></textarea>
+          </div>
+
+          <div>
+            <div class="section-title">② 타깃 정보</div>
+            <label for="target">대상 연령 및 수준</label>
+            <textarea
+              id="target"
+              placeholder="예) 초등 5~6학년 / 기초 개념은 알고 있지만 실제 사례 이해가 필요한 수준"
+            ></textarea>
+          </div>
+
+          <div>
+            <div class="section-title">③ 핵심 주제</div>
+            <label for="coreTopic">주요 메시지</label>
+            <textarea
+              id="coreTopic"
+              placeholder="예) AI 디지털 교과서가 수업의 리듬을 바꾸고, 학생 참여를 높여준다"
+            ></textarea>
+          </div>
+
+          <div>
+            <div class="section-title">④ 제작 조건</div>
+            <label for="conditions">영상 길이, 화면 비율 및 포맷, 제작 형태</label>
+            <textarea
+              id="conditions"
+              placeholder="예) 30초 / 16:9, 9:16 두 버전 / 온라인 배포용 / 자막 필수"
+            ></textarea>
+          </div>
+
+          <div>
+            <div class="section-title">⑤ 톤 앤 매너 조건</div>
+            <label for="tone">참고 이미지/유사 스타일/참고 영상 링크 등</label>
+            <textarea
+              id="tone"
+              placeholder="예) K-POP 뮤직비디오처럼 리듬감 있는 편집 / 네온 컬러 포인트 / 밝고 에너지 있는 톤"
+            ></textarea>
+
+            <label for="genreSelect" style="margin-top:4px;">장르 선택 (선택사항)</label>
+            <select id="genreSelect">
+              <option value="">장르 선택 안 함</option>
+              <option value="2D 애니메이션">2D 애니메이션</option>
+              <option value="3D 애니메이션">3D 애니메이션</option>
+              <option value="실사 촬영">실사촬영</option>
+              <option value="영상 구성형(풋티지/이미지 편집)">영상구성</option>
+              <option value="캐릭터 합성/라이브액션+그래픽">캐릭터합성</option>
+              <option value="라인 애니메이션">라인애니메이션</option>
+              <option value="모션 그래픽">모션그래픽</option>
+              <option value="인포그래픽 영상">인포그래픽</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="section-title">⑥ 최종 산출 희망 방향</div>
+            <label for="finalGoal">이 콘텐츠를 본 사람이 얻는 지식/느낌(전체 분위기)</label>
+            <textarea
+              id="finalGoal"
+              placeholder="예) AI 교과서에 대한 거부감이 줄어들고, '한번 써보고 싶다'는 호기심과 기대감이 생기도록"
+            ></textarea>
+          </div>
+
+          <div>
+            <div class="section-title">⑦ 고급 브리프 선택 (선택사항)</div>
+            <div class="checkbox-group">
+              <label>
+                <input type="checkbox" id="subjectGuide" />
+                과목 특성에 따른 콘텐츠 제작 가이드 적용
+              </label>
+              <label>
+                <input type="checkbox" id="gradeGuide" />
+                학년별 특성에 따른 콘텐츠 제작 가이드 적용
+              </label>
+            </div>
+          </div>
+
+          <button id="generateBtn" onclick="generateConceptBoard()">
+            컨셉보드 생성하기
+          </button>
+        </div>
+
+        <!-- 결과 영역 -->
+        <div class="panel">
+          <div class="panel-title">2. 컨셉보드 (6 x 2 표)</div>
+          <table>
+            <tbody>
+              <tr>
+                <th>한 줄 컨셉</th>
+                <td id="oneLine" class="placeholder">
+                  브리프를 기반으로 한 줄 요약 콘셉트가 여기에 생성됩니다.
+                </td>
+              </tr>
+              <tr>
+                <th>장르 및 포맷</th>
+                <td id="genreFormat" class="placeholder">
+                  선택한 장르와 제작 조건을 반영한 포맷 정보가 표시됩니다.
+                </td>
+              </tr>
+              <tr>
+                <th>핵심 메시지</th>
+                <td id="coreMessage" class="placeholder">
+                  학습자에게 전달해야 하는 핵심 메시지가 정리됩니다.
+                </td>
+              </tr>
+              <tr>
+                <th>캐릭터</th>
+                <td id="character" class="placeholder">
+                  타깃 및 주제에 적합한 캐릭터 방향이 제안됩니다.
+                </td>
+              </tr>
+              <tr>
+                <th>톤 앤 매너</th>
+                <td id="toneManner" class="placeholder">
+                  전반적인 분위기, 속도감, 색감, 연출 키워드가 정리됩니다.
+                </td>
+              </tr>
+              <tr>
+                <th>컨셉 이미지</th>
+                <td id="conceptImage" class="placeholder">
+                  대표 씬/이미지로 떠올릴 수 있는 장면이 텍스트로 제안됩니다.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function generateConceptBoard() {
+      const overview = document.getElementById("overview").value.trim();
+      const target = document.getElementById("target").value.trim();
+      const coreTopic = document.getElementById("coreTopic").value.trim();
+      const conditions = document.getElementById("conditions").value.trim();
+      const tone = document.getElementById("tone").value.trim();
+      const genre = document.getElementById("genreSelect").value;
+      const finalGoal = document.getElementById("finalGoal").value.trim();
+      const subjectGuide = document.getElementById("subjectGuide").checked;
+      const gradeGuide = document.getElementById("gradeGuide").checked;
+
+      const oneLineEl = document.getElementById("oneLine");
+      const genreFormatEl = document.getElementById("genreFormat");
+      const coreMessageEl = document.getElementById("coreMessage");
+      const characterEl = document.getElementById("character");
+      const toneMannerEl = document.getElementById("toneManner");
+      const conceptImageEl = document.getElementById("conceptImage");
+
+      // placeholder 클래스 제거
+      [
+        oneLineEl,
+        genreFormatEl,
+        coreMessageEl,
+        characterEl,
+        toneMannerEl,
+        conceptImageEl,
+      ].forEach((el) => el.classList.remove("placeholder"));
+
+      // 한 줄 콘셉트
+      let oneLine;
+      if (coreTopic) {
+        const t = target || "학습자";
+        oneLine = `${t}가 ${coreTopic}을(를) 쉽게 이해하고 공감하도록 만드는 콘텐츠`;
+      } else if (overview) {
+        oneLine = `${overview.split(/[\/\n]/)[0]}를(을) 한눈에 이해시키는 핵심 콘셉트`;
+      } else {
+        oneLine = "학습 내용을 쉽고 즐겁게 전달하는 교육용 콘셉트 콘텐츠";
+      }
+
+      // 장르 및 포맷
+      let gfParts = [];
+      if (genre) gfParts.push(`장르: ${genre}`);
+      if (conditions) {
+        gfParts.push(`제작 조건 기반 포맷: ${conditions}`);
+      }
+      if (gfParts.length === 0) {
+        gfParts.push("프로젝트 성격에 맞춰 유연하게 적용 가능한 장르 및 포맷");
+      }
+      const genreFormat = gfParts.join(" / ");
+
+      // 핵심 메시지
+      let coreMessage;
+      if (coreTopic && finalGoal) {
+        coreMessage = `${coreTopic}을(를) 통해 ${finalGoal}을(를) 느끼고 이해하도록 돕는다.`;
+      } else if (coreTopic) {
+        coreMessage = `${coreTopic}의 의미와 필요성을 자연스럽게 설득한다.`;
+      } else if (finalGoal) {
+        coreMessage = `이 콘텐츠를 통해 시청자가 ${finalGoal}을(를) 경험하도록 하는 것이 핵심 메시지이다.`;
+      } else {
+        coreMessage = "AI 기반 학습 경험이 어렵지 않고, 재미있게 느껴지도록 하는 것이 핵심 메시지이다.";
+      }
+
+      // 캐릭터
+      let characterDesc = "";
+      if (target) {
+        characterDesc += `${target}에 맞춘 친근한 캐릭터와 인물 연출을 사용한다. `;
+      } else {
+        characterDesc += "주요 타깃 연령대에 맞는 친근한 학생·교사 캐릭터를 사용한다. ";
+      }
+      if (genre && genre.includes("애니메이션")) {
+        characterDesc += "캐릭터의 표정과 동작을 과장하지 않고, 학습 흐름을 방해하지 않는 범위에서 생동감을 준다.";
+      } else if (genre && genre.includes("실사")) {
+        characterDesc += "실제 교실/현장에 있을 법한 학생과 교사의 모습으로 자연스럽게 표현한다.";
+      } else {
+        characterDesc += "콘텐츠 톤에 맞는 심플한 캐릭터 실루엣 또는 아이콘 스타일도 고려한다.";
+      }
+
+      // 톤 앤 매너
+      let toneManner = "";
+      if (tone) {
+        toneManner += `요청 톤: ${tone}\n`;
+      } else {
+        toneManner += "기본 톤: 밝고 명료하며, 교사가 신뢰할 수 있고 학습자가 부담 없이 집중할 수 있는 분위기.\n";
+      }
+      if (genre) {
+        toneManner += `장르 특성: ${genre}의 장점을 살리되, 정보 전달과 학습 흐름이 우선되도록 구성.\n`;
+      }
+      let guideNotes = [];
+      if (subjectGuide) guideNotes.push("과목 특성을 반영해 개념·사례·비주얼의 균형을 맞춘다.");
+      if (gradeGuide) guideNotes.push("학년별 인지 수준과 관심사를 고려한 난이도와 연출을 적용한다.");
+      if (guideNotes.length > 0) {
+        toneManner += `가이드 적용: ${guideNotes.join(" / ")}`;
+      }
+
+      // 컨셉 이미지
+      let conceptImage;
+      const baseSceneTarget = target || "학생";
+      if (genre && genre.includes("실사")) {
+        conceptImage =
+          `예) ${baseSceneTarget}이(가) 실제 교실이나 공용 공간에서 디지털 교과서를 사용하는 모습을 ` +
+          "미디움 와이드 샷으로 포착하고, 화면 속 그래픽과 현실 공간이 자연스럽게 겹쳐지는 장면.";
+      } else if (genre && genre.includes("인포그래픽")) {
+        conceptImage =
+          "예) 핵심 개념 키워드와 아이콘이 리듬감 있게 등장하고, 데이터나 흐름이 라인과 도형으로 정리되는 인포그래픽 메인 씬.";
+      } else if (genre && genre.includes("모션")) {
+        conceptImage =
+          "예) 교과서 페이지가 열리면서 요소들이 모션 그래픽으로 살아나고, 핵심 문장과 아이콘이 박자감 있게 등장하는 장면.";
+      } else {
+        conceptImage =
+          "예) 화면 중앙에 핵심 키워드가 뜨고, 주변에 관련 아이콘·캐릭터·교실/학습 요소들이 둥글게 배치된 메인 비주얼 콘셉트.";
+      }
+
+      oneLineEl.textContent = oneLine;
+      genreFormatEl.textContent = genreFormat;
+      coreMessageEl.textContent = coreMessage;
+      characterEl.textContent = characterDesc;
+      toneMannerEl.textContent = toneManner;
+      conceptImageEl.textContent = conceptImage;
+    }
+  </script>
+</body>
+</html>
